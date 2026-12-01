@@ -178,6 +178,9 @@ describe("Flex Templates Unit Tests", () => {
       expect(JSON.stringify(bubble.body)).toContain("081-234-5678");
       expect(JSON.stringify(bubble.body)).toContain("123-4-56789-0");
       expect(bubble.footer.contents[0].action.uri).toContain("action=transfer&amount=300");
+      expect(bubble.footer.contents[1].action.type).toBe("clipboard");
+      expect(bubble.footer.contents[1].action.label).toContain("คัดลอกเลขบัญชี");
+      expect(bubble.footer.contents[1].action.clipboardText).toBe("1234567890");
     });
   });
 });

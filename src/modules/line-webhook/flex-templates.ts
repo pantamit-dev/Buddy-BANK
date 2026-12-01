@@ -1728,6 +1728,35 @@ export function createPromptPayFlexMessage(params: {
     ? `💸 โอนเงินเข้ากองกลาง ${formatCurrency(amount)} (PromptPay / บัญชี)`
     : "💸 โอนเงินเข้ากองกลาง (PromptPay / บัญชี)";
 
+  const cleanBankAccountNo = bankAccountNo.replace(/[^0-9]/g, "") || bankAccountNo.trim();
+
+  const footerButtons: messagingApi.FlexComponent[] = [
+    {
+      type: "button",
+      style: "primary",
+      color: "#059669",
+      height: "sm",
+      action: {
+        type: "uri",
+        label: "📱 เปิดโอนเงิน & บันทึก QR ใน Mini App",
+        uri: `${liffUrl}?action=transfer${hasAmount ? `&amount=${amount}` : ""}`,
+      },
+    },
+  ];
+
+  if (cleanBankAccountNo) {
+    footerButtons.push({
+      type: "button",
+      style: "secondary",
+      height: "sm",
+      action: {
+        type: "clipboard",
+        label: "📋 คัดลอกเลขบัญชี",
+        clipboardText: cleanBankAccountNo,
+      },
+    });
+  }
+
   const bubbleContents: messagingApi.FlexBubble = {
     type: "bubble",
     size: "kilo",
@@ -1886,19 +1915,7 @@ export function createPromptPayFlexMessage(params: {
       layout: "vertical",
       spacing: "sm",
       paddingAll: "16px",
-      contents: [
-        {
-          type: "button",
-          style: "primary",
-          color: "#059669",
-          height: "sm",
-          action: {
-            type: "uri",
-            label: "📱 เปิดโอนเงิน & บันทึก QR ใน Mini App",
-            uri: `${liffUrl}?action=transfer${hasAmount ? `&amount=${amount}` : ""}`,
-          },
-        },
-      ],
+      contents: footerButtons,
     },
   };
 
