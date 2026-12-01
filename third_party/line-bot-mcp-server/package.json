@@ -1,0 +1,16 @@
+{
+  "name": "line-bot-mcp-server",
+  "version": "1.0.0",
+  "description": "Streamable HTTP & SSE MCP Server for LINE Messaging API + OpenThai 2.1 OCR on Cloud Run",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@line/bot-sdk": "^9.7.0",
+    "@modelcontextprotocol/sdk": "1.24.3",
+    "express": "^4.21.2",
+    "zod": "^3.24.2"
+  }
+}
